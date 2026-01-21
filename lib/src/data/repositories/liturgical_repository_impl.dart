@@ -15,9 +15,13 @@ class LiturgicalRepositoryImpl implements LiturgicalRepository {
   }
 
   @override
-  Future<LiturgicalDay> getDayByDate(DateTime date) async {
-    final model = await _dataSource.getDay(date.year, date.month, date.day);
-    // On utilise ici le "mapper" (toEntity) créé à l'étape 1
+  Future<LiturgicalDay> getDayByDate(DateTime date, {String locale = 'fr'}) async {
+    final model = await _dataSource.getDay(
+      date.year,
+      date.month,
+      date.day,
+      locale: locale,
+    );
     return model.toEntity();
   }
 }

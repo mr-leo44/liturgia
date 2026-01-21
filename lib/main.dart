@@ -6,8 +6,16 @@ import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('fr_FR', null); // Initialisation ici
-  runApp(const ProviderScope(child: MyApp()));
+
+  // Initialisation des locales pour Flutter (Dates, Mois)
+  await initializeDateFormatting('fr_FR', null);
+  await initializeDateFormatting('en_US', null);
+
+  runApp(
+    const ProviderScope(
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends ConsumerWidget {
@@ -15,16 +23,19 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // On écoute notre routerProvider
     final router = ref.watch(routerProvider);
+    final lang = ref.watch(languageNotifierProvider);
 
     return MaterialApp.router(
-      title: 'Calendrier Liturgique',
+      title: 'Liturgia',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.blue,
+        colorSchemeSeed: Colors.blueGrey,
+        brightness: Brightness.light,
       ),
-      // Configuration de GoRouter
+      // Définit la langue de l'interface Flutter selon le choix de l'utilisateur
+      locale: Locale(lang),
       routerConfig: router,
     );
   }
