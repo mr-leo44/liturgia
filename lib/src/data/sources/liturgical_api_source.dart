@@ -10,7 +10,7 @@ class LiturgicalApiSource {
     try {
       // URL de l'API : http://calapi.inadiutorium.cz/api/v0/en/calendars/default/yyyy/mm/dd
       final response = await _dio.get(
-        'http://calapi.inadiutorium.cz/api/v0/fr/calendars/default/$year/$month/$day',
+        'http://calapi.inadiutorium.cz/api/v0/en/calendars/default/$year/$month/$day',
       );
       return LiturgicalDayModel.fromJson(response.data);
     } catch (e) {
