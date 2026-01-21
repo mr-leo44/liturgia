@@ -43,8 +43,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text('LITURGIA',
-            style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.5)),
+        title: const Text(
+          'LITURGIA',
+          style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.5),
+        ),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -55,18 +57,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             child: TextButton(
               onPressed: () {
                 final newLang = currentLang == 'fr' ? 'en' : 'fr';
-                ref.read(languageNotifierProvider.notifier).setLanguage(newLang);
+                ref
+                    .read(languageNotifierProvider.notifier)
+                    .setLanguage(newLang);
                 ref.read(calendarNotifierProvider.notifier).refresh();
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.black26),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   currentLang.toUpperCase(),
-                  style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black87),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
                 ),
               ),
             ),
@@ -101,8 +111,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
       ),
       child: state.when(
-        initial: () => const Center(child: CircularProgressIndicator.adaptive()),
-        loading: () => const Center(child: CircularProgressIndicator.adaptive()),
+        initial: () =>
+            const Center(child: CircularProgressIndicator.adaptive()),
+        loading: () =>
+            const Center(child: CircularProgressIndicator.adaptive()),
         error: (msg) => _buildErrorState(msg),
         data: (day) => SafeArea(
           child: Padding(
@@ -131,15 +143,41 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Widget _buildHeader(LiturgicalDay day) {
     final lang = ref.watch(languageNotifierProvider);
-    final formattedDate = DateFormat('EEEE d MMMM', lang == 'fr' ? 'fr_FR' : 'en_US').format(day.date);
+
+    final now = DateTime.now();
+    final isToday =
+        day.date.year == now.year &&
+        day.date.month == now.month &&
+        day.date.day == now.day;
+    final formattedDate = DateFormat(
+      'EEEE d MMMM',
+      lang == 'fr' ? 'fr_FR' : 'en_US',
+    ).format(day.date);
+
+    String label;
+    if (isToday) {
+      label = lang == 'fr' ? "AUJOURD'HUI" : "TODAY";
+    } else {
+      // Si ce n'est pas aujourd'hui, on affiche juste "CALENDRIER" ou la date courte
+      label = lang == 'fr' ? "CALENDRIER" : "CALENDAR";
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(lang == 'fr' ? "AUJOURD'HUI" : "TODAY",
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.blueGrey.shade400, letterSpacing: 2)),
-        Text(formattedDate.toUpperCase(),
-            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: Colors.blueGrey.shade400,
+            letterSpacing: 2,
+          ),
+        ),
+        Text(
+          formattedDate.toUpperCase(),
+          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
+        ),
       ],
     );
   }
@@ -153,8 +191,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: () => context.goNamed(AppRoutes.details,
-              pathParameters: {'date': day.date.toIso8601String().split('T')[0]}),
+          onTap: () => context.goNamed(
+            AppRoutes.details,
+            pathParameters: {'date': day.date.toIso8601String().split('T')[0]},
+          ),
           borderRadius: BorderRadius.circular(32),
           child: Container(
             padding: const EdgeInsets.all(28),
@@ -162,7 +202,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               color: color,
               borderRadius: BorderRadius.circular(32),
               boxShadow: [
-                BoxShadow(color: color.withOpacity(0.3), blurRadius: 20, offset: const Offset(0, 10))
+                BoxShadow(
+                  color: color.withOpacity(0.3),
+                  blurRadius: 20,
+                  offset: const Offset(0, 10),
+                ),
               ],
             ),
             child: Column(
@@ -176,15 +220,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ],
                 ),
                 const SizedBox(height: 40),
-                Text(day.title,
-                    style: TextStyle(color: onColor, fontSize: 24, fontWeight: FontWeight.bold, height: 1.2)),
+                Text(
+                  day.title,
+                  style: TextStyle(
+                    color: onColor,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    height: 1.2,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(color: Colors.black.withOpacity(0.1), borderRadius: BorderRadius.circular(10)),
-                  child: Text(day.rank.toUpperCase(),
-                      style: TextStyle(color: onColor, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1)),
-                )
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    day.rank.toUpperCase(),
+                    style: TextStyle(
+                      color: onColor,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -199,11 +263,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       contentPadding: EdgeInsets.zero,
       leading: Container(
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+        ),
         child: const Icon(Icons.wb_sunny_outlined, color: Colors.blueGrey),
       ),
-      title: Text(lang == 'fr' ? "Temps" : "Season", style: const TextStyle(fontSize: 14, color: Colors.grey)),
-      trailing: Text(day.season, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+      title: Text(
+        lang == 'fr' ? "Temps" : "Season",
+        style: const TextStyle(fontSize: 14, color: Colors.grey),
+      ),
+      trailing: Text(
+        day.season,
+        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+      ),
     );
   }
 
@@ -212,7 +285,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: Column(
         children: [
           Icon(Icons.unfold_more_rounded, color: Colors.grey, size: 20),
-          Text("Swipe pour changer de jour", style: TextStyle(color: Colors.grey, fontSize: 10)),
+          Text(
+            "Swipe pour changer de jour",
+            style: TextStyle(color: Colors.grey, fontSize: 10),
+          ),
         ],
       ),
     );
@@ -225,16 +301,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       child: FilledButton.icon(
         style: FilledButton.styleFrom(
           padding: const EdgeInsets.all(20),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           backgroundColor: Colors.white,
           foregroundColor: Colors.black87,
         ),
         onPressed: () async {
           final date = await showDatePicker(
-              context: context,
-              initialDate: DateTime.now(),
-              firstDate: DateTime(2000),
-              lastDate: DateTime(2100)
+            context: context,
+            initialDate: DateTime.now(),
+            firstDate: DateTime(2000),
+            lastDate: DateTime(2100),
           );
           if (date != null) {
             ref.read(calendarNotifierProvider.notifier).loadDate(date);
@@ -249,11 +327,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildErrorState(String msg) {
-    return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      const Icon(Icons.error_outline, size: 48, color: Colors.red),
-      const SizedBox(height: 16),
-      Text("Erreur : $msg"),
-      TextButton(onPressed: () => ref.read(calendarNotifierProvider.notifier).loadToday(), child: const Text("Réessayer"))
-    ]));
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.error_outline, size: 48, color: Colors.red),
+          const SizedBox(height: 16),
+          Text("Erreur : $msg"),
+          TextButton(
+            onPressed: () =>
+                ref.read(calendarNotifierProvider.notifier).loadToday(),
+            child: const Text("Réessayer"),
+          ),
+        ],
+      ),
+    );
   }
 }
