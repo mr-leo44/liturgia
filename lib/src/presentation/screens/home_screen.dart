@@ -42,6 +42,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       extendBodyBehindAppBar: true,
+      resizeToAvoidBottomInset: false, // Empêche l'overflow dû au clavier
       appBar: AppBar(
         title: const Text(
           'LITURGIA',
