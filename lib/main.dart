@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'src/presentation/providers/router_provider.dart';
+import 'src/presentation/providers/language_provider.dart';
 
 import 'package:intl/date_symbol_data_local.dart';
 

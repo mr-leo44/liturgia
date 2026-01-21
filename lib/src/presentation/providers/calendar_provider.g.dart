@@ -6,7 +6,7 @@ part of 'calendar_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$calendarNotifierHash() => r'6f8158cc7663e8605bf0d5c4ff4e17c2cd8077ab';
+String _$calendarNotifierHash() => r'0bf85bfef5695669035844d3a3976580c44bb423';
 
 /// See also [CalendarNotifier].
 @ProviderFor(CalendarNotifier)

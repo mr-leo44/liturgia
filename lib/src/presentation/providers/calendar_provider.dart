@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'calendar_state.dart';
 import 'repository_providers.dart';
+import 'language_provider.dart';
 
 part 'calendar_provider.g.dart';
 
@@ -8,25 +9,35 @@ part 'calendar_provider.g.dart';
 class CalendarNotifier extends _$CalendarNotifier {
   @override
   CalendarState build() {
-    loadToday();
+    // On appelle loadToday au démarrage
+    Future.microtask(() => loadToday());
     return const CalendarState.initial();
   }
 
+  /// Charge les données pour la date actuelle
+  Future<void> loadToday() async {
+    await loadDate(DateTime.now());
+  }
+
+  /// Charge les données pour une date spécifique
   Future<void> loadDate(DateTime date) async {
     state = const CalendarState.loading();
     try {
-      // On récupère la langue actuelle
+      // On récupère la langue actuelle depuis l'autre provider
       final lang = ref.read(languageNotifierProvider);
-      final day = await ref.read(liturgicalRepositoryProvider).getDayByDate(date, locale: lang);
+      
+      final day = await ref.read(liturgicalRepositoryProvider).getDayByDate(
+        date
+      );
+      
       state = CalendarState.data(day);
     } catch (e) {
       state = CalendarState.error(e.toString());
     }
   }
-
-  // Ajoutez cette méthode pour rafraîchir quand on change de langue
+  
+  /// Rafraîchit la date actuelle (utile lors d'un changement de langue)
   void refresh() {
-    // On recharge la date actuelle avec la nouvelle langue
     state.maybeWhen(
       data: (day) => loadDate(day.date),
       orElse: () => loadToday(),
