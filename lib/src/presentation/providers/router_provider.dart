@@ -2,36 +2,49 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-// Importez vos futurs écrans (même s'ils ne sont pas encore créés)
-// import '../screens/home_screen.dart';
-// import '../screens/details_screen.dart';
+// Import des écrans
+import '../screens/home_screen.dart';
+import '../screens/details_screen.dart';
 
 part 'router_provider.g.dart';
+
+/// Constantes pour les noms de routes (Évite les erreurs de string partout dans l'app)
+class AppRoutes {
+  static const String home = 'home';
+  static const String details = 'details';
+}
 
 @riverpod
 GoRouter router(RouterRef ref) {
   return GoRouter(
     initialLocation: '/',
-    debugLogDiagnostics: true, // Très utile pour le développement
+    debugLogDiagnostics: true,
     routes: [
+      // ROUTE PRINCIPALE (Recherche et calendrier)
       GoRoute(
         path: '/',
-        name: 'home',
-        builder: (context, state) => const Scaffold(body: Center(child: Text('Home'))),
-        // Remplacez par HomeScreen() plus tard
+        name: AppRoutes.home,
+        builder: (context, state) => const HomeScreen(),
         routes: [
+          // ROUTE DETAILS (avec passage de date en paramètre)
+          // Le ":" indique que "date" est un paramètre variable
           GoRoute(
-            path: 'details',
-            name: 'details',
-            builder: (context, state) => const Scaffold(body: Center(child: Text('Details'))),
-            // Remplacez par DetailsScreen() plus tard
+            path: 'details/:date',
+            name: AppRoutes.details,
+            builder: (context, state) {
+              // On récupère la date depuis l'URL (ex: /details/2026-01-21)
+              final dateString = state.pathParameters['date'] ?? '';
+              final date = DateTime.tryParse(dateString) ?? DateTime.now();
+
+              return DetailsScreen(selectedDate: date);
+            },
           ),
         ],
       ),
     ],
-    // Optionnel : Gestion des erreurs de navigation
-    errorBuilder: (context, state) => const Scaffold(
-      body: Center(child: Text('Page non trouvée')),
+    // Écran d'erreur personnalisé
+    errorBuilder: (context, state) => Scaffold(
+      body: Center(child: Text('Page non trouvée : ${state.error}')),
     ),
   );
 }

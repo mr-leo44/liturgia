@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'src/presentation/providers/router_provider.dart';
 
-void main() {
-  runApp(
-    // Indispensable pour que Riverpod fonctionne
-    const ProviderScope(
-      child: MyApp(),
-    ),
-  );
+import 'package:intl/date_symbol_data_local.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('fr_FR', null); // Initialisation ici
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends ConsumerWidget {
