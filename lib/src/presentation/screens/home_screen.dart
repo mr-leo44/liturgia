@@ -116,7 +116,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             const Center(child: CircularProgressIndicator.adaptive()),
         loading: () =>
             const Center(child: CircularProgressIndicator.adaptive()),
-        error: (msg) => _buildErrorState(msg),
+        error: (msg) => _buildNoConnectionState(msg, ref),
         data: (day) => SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -327,21 +327,73 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget _buildErrorState(String msg) {
+  Widget _buildNoConnectionState(String msg, WidgetRef ref) {
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.error_outline, size: 48, color: Colors.red),
-          const SizedBox(height: 16),
-          Text("Erreur : $msg"),
-          TextButton(
-            onPressed: () =>
-                ref.read(calendarNotifierProvider.notifier).loadToday(),
-            child: const Text("Réessayer"),
-          ),
-        ],
-      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 30),  
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Une icône douce et explicite
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.orange.shade50,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.wifi_off_rounded,
+                size: 64,
+                color: Colors.orange.shade400,
+              ),
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              "Oups ! Pas de connexion",
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              "L'application a besoin d'Internet pour récupérer le calendrier liturgique. Vérifiez votre Wi-Fi ou vos données mobiles.",
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.grey.shade600, height: 1.5),
+            ),
+            const SizedBox(height: 32),
+            // Bouton d'action pro
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () =>
+                    ref.read(calendarNotifierProvider.notifier).loadToday(),
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text("Réessayer"),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.all(16),
+                  backgroundColor: Colors.blueGrey.shade800,
+                ),
+              ),
+            ),
+          ],
+        ),
+      )
     );
   }
+
+  // Widget _buildErrorState(String msg) {
+  //   return Center(
+  //     child: Column(
+  //       mainAxisAlignment: MainAxisAlignment.center,
+  //       children: [
+  //         const Icon(Icons.error_outline, size: 48, color: Colors.red),
+  //         const SizedBox(height: 16),
+  //         Text("Erreur : $msg"),
+  //         TextButton(
+  //           onPressed: () =>
+  //               ref.read(calendarNotifierProvider.notifier).loadToday(),
+  //           child: const Text("Réessayer"),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 }
